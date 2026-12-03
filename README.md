@@ -104,18 +104,3 @@ classic injection.
   recall but costs about 100× the latency. Here a ~4 ms CPU guard was the design target.
 - The threshold (0.5) was not tuned per use case. A support chatbot and an agent with write
   access to a CRM should not share the same operating point.
-
-## En bref (FR)
-
-Garde-fou contre l'injection de prompt, à placer devant une application LLM, RAG ou agent. Il
-combine une couche de règles explicables (FR/EN/DE) et un classifieur TF-IDF mots et caractères
-avec régression logistique, empilés par un méta-modèle. L'ensemble est exposé via une API FastAPI
-avec traçabilité JSONL qui ne journalise jamais le texte brut. Sur le jeu public
-`deepset/prompt-injections` (116 textes de test), le modèle hybride obtient F1 0,929, une
-précision de 1,0 sans faux positif et un rappel de 0,867, pour environ 4 ms par message sur CPU.
-Les règles seules n'attrapent que 28 % des attaques. C'est une brique de défense en profondeur,
-pas une protection suffisante à elle seule.
-
-## License
-
-MIT for the code. The benchmark data in `data/` is © deepset, Apache-2.0.
